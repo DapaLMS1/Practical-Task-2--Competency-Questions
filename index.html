@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competency Assessment Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --brand-deep-purple: #532A8C;
+            --brand-muted-purple: #9D8ABB;
+            --brand-bright-green: #7ABF49;
+            --brand-soft-green: #96BF78;
+            --brand-bg-gray: #F2F2F2;
+            --brand-lavender: #C3ACE8;
+        }
+
+        body {
+            background-color: var(--brand-bg-gray);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #1a1a1a;
+        }
+
+        .accordion-item {
+            border-left: 5px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-item.active {
+            border-left-color: var(--brand-bright-green);
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            cursor: pointer;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background-color: white;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 600px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .icon-wrapper {
+            background-color: var(--brand-lavender);
+            color: var(--brand-deep-purple);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 1rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+            color: var(--brand-muted-purple);
+        }
+
+        .active .chevron {
+            transform: rotate(180deg);
+            color: var(--brand-deep-purple);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-6">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header Section -->
+        <header class="mb-6 text-center">
+            <h1 class="text-3xl font-bold mb-2" style="color: var(--brand-deep-purple);">Practical Task 2 - Competency Questions</h1>
+            
+            <div class="bg-white/60 border border-purple-200 rounded-lg p-3 mb-4 inline-block shadow-sm">
+                <p class="text-sm" style="color: var(--brand-deep-purple);">
+                    <span class="inline-block px-2 py-0.5 rounded bg-purple-100 mr-2 font-bold uppercase text-xs tracking-wider">Instructions</span>
+                    Complete this section based on the Risk Assessment you finalised in Task 1.
+                </p>
+            </div>
+            <p class="text-gray-600 text-lg">Select each section below to view elements of each question. Record your response answering one question at a time.</p>
+        </header>
+
+        <!-- Accordion Container -->
+        <div class="space-y-3">
+            
+            <!-- Item 2.1 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.1</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">Who must be consulted?</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <div class="flex flex-col md:flex-row md:gap-8">
+                            <p class="text-gray-800 text-base leading-relaxed mb-4 md:mb-0 md:flex-1">
+                                Identify the relevant stakeholders or team members you are required to consult regarding the findings and the proposed control measures.
+                            </p>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 md:w-1/3 flex-shrink-0 shadow-inner" style="border-left-color: var(--brand-soft-green);">
+                                <span class="font-bold text-xs uppercase text-gray-500 block mb-2 tracking-widest">Examples</span>
+                                <p class="text-sm italic text-gray-600 leading-relaxed">Supervisor, Practice Manager, clinicians, or relevant team members.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2.2 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.2</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">How will results be communicated?</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <div class="flex flex-col md:flex-row md:gap-8">
+                            <p class="text-gray-800 text-base leading-relaxed mb-4 md:mb-0 md:flex-1">
+                                Detail the formal channels used to share the outcomes of this assessment with the wider clinic team.
+                            </p>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 md:w-1/3 flex-shrink-0 shadow-inner" style="border-left-color: var(--brand-soft-green);">
+                                <span class="font-bold text-xs uppercase text-gray-500 block mb-2 tracking-widest">Methods</span>
+                                <p class="text-sm italic text-gray-600 leading-relaxed">WHS meeting agenda, formal written report, or internal team huddle.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2.3 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.3</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">To whom will residual risks be reported?</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <div class="flex flex-col md:flex-row md:gap-8">
+                            <p class="text-gray-800 text-base leading-relaxed mb-4 md:mb-0 md:flex-1">
+                                List the specific person or department responsible for managing residual risks (the risk remaining after controls are applied).
+                            </p>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 md:w-1/3 flex-shrink-0 shadow-inner" style="border-left-color: var(--brand-soft-green);">
+                                <span class="font-bold text-xs uppercase text-gray-500 block mb-2 tracking-widest">Key Personnel</span>
+                                <p class="text-sm italic text-gray-600 leading-relaxed">Practice Manager, Clinic Owner, or WHS Officer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2.4 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.4</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">What is the reporting process?</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <div class="flex flex-col md:flex-row md:gap-8">
+                            <p class="text-gray-800 text-base leading-relaxed mb-4 md:mb-0 md:flex-1">
+                                Describe the internal steps required to report residual risks. Ensure your response aligns with your Practice Policies and Procedures.
+                            </p>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 md:w-1/3 flex-shrink-0 shadow-inner" style="border-left-color: var(--brand-soft-green);">
+                                <span class="font-bold text-xs uppercase text-gray-500 block mb-2 tracking-widest">System Examples</span>
+                                <p class="text-sm italic text-gray-600 leading-relaxed">Risk registers, formal memos, or digital WHS reporting systems.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2.5 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.5</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">Review schedule for this assessment</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <div class="flex flex-col md:flex-row md:gap-8">
+                            <p class="text-gray-800 text-base leading-relaxed mb-4 md:mb-0 md:flex-1">
+                                Establish a timeline for reviewing this specific assessment. You must specify a proposed review date.
+                            </p>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 md:w-1/3 flex-shrink-0 shadow-inner" style="border-left-color: var(--brand-soft-green);">
+                                <span class="font-bold text-xs uppercase text-gray-500 block mb-2 tracking-widest">Triggers</span>
+                                <p class="text-sm italic text-gray-600 leading-relaxed">Annual reviews, after workplace changes, or following a related incident.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2.6 -->
+            <div class="accordion-item rounded-xl bg-white/70 border border-gray-200 overflow-hidden" onclick="toggleItem(this)">
+                <div class="accordion-header">
+                    <div class="flex items-center">
+                        <div class="icon-wrapper">2.6</div>
+                        <span class="font-bold text-xl" style="color: var(--brand-deep-purple);">Who is the designated reviewer?</span>
+                    </div>
+                    <svg class="chevron w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="pt-3 border-t border-gray-100 mt-1">
+                        <p class="text-gray-800 text-base leading-relaxed">
+                            Identify the authorised individual responsible for reviewing and signing off on this assessment to ensure all control measures are appropriate and actionable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <footer class="mt-8 text-center text-xs text-gray-400">
+            <p>Risk Management Competency Framework &bull; Cert IV Compliance &bull; Internal Use Only</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleItem(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+        window.onload = () => {
+            document.querySelector('.accordion-item').classList.add('active');
+        };
+    </script>
+</body>
+</html>
